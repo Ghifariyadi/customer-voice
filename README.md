@@ -9,6 +9,7 @@ Find out why Uber customers behave the way they do. A case study of 100 public r
 | File | Purpose |
 | --- | --- |
 | `index.html` | The whole website, including the interactive dashboard and its data |
+| `dataset-page.webp`, `dataset-page-phone.webp` | Screenshots of the dataset page on Hugging Face |
 | `preview.png` | The image shown when the link is shared |
 | `FONT_LICENSE.txt` | License for the embedded fonts |
 
