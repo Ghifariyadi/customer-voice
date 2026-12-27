@@ -1,6 +1,6 @@
 # customer-voice
 
-Find out why customers behave the way they do. This is the showcase website for [Conversation Pattern Discovery](https://github.com/Ghifariyadi/conversation-pattern-discovery).
+Find out why Uber customers behave the way they do. A case study of 100 public reviews, made with [Conversation Pattern Discovery](https://github.com/Ghifariyadi/conversation-pattern-discovery).
 
 **Website:** https://ghifariyadi.github.io/customer-voice/
 
@@ -14,7 +14,16 @@ Find out why customers behave the way they do. This is the showcase website for 
 
 ## Data
 
-The dashboard shows 100 public Uber reviews from [argilla/uber-reviews](https://huggingface.co/datasets/argilla/uber-reviews), analyzed with an adaptation of [Google Jigsaw's Sensemaking](https://github.com/Jigsaw-Code/sensemaking-tools).
+The reviews come from [argilla/uber-reviews](https://huggingface.co/datasets/argilla/uber-reviews), a public dataset of 2,347 English reviews from 2013 to 2019, collected from review sites such as Sitejabber and ConsumerAffairs. This case study uses the first 100.
+
+Things to keep in mind:
+
+- Review sites attract complaints, so 90% negative says little about Uber customers in general.
+- The reviews are from 2013 to 2019 and may not match Uber today.
+- The first 100 reviews are a small sample, not a random one.
+- Gemini assigned the topics, subtopics and sentiment, and it can get some wrong.
+
+The analysis is an adaptation of [Google Jigsaw's Sensemaking](https://github.com/Jigsaw-Code/sensemaking-tools). This project is not affiliated with Uber.
 
 ## Run it locally
 
