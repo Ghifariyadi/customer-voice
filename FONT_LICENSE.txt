@@ -1,7 +1,7 @@
 index.html embeds a subset of one font, under the SIL Open Font License 1.1:
 
   Instrument Sans  Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
-                   Weight 500 is interpolated between the published 400 and 700.
+                   Weights 500 and 600 are interpolated between the published 400 and 700.
 
 ------------------------------------------------------------
 
