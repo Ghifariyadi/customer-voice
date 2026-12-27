@@ -252,7 +252,7 @@ const play=async i=>{const id=++job,ok=async t=>{await nap(t);if(id!==job)throw 
   // Then use the dashboard the way a reader would.
   const tap=async(k,t=850)=>{const [x,y]=spot(...hot[k]);at(ms,x-3,y-2,t);await ok(t+90);W.classList.add('tap');await ok(170);pic(k+1);await ok(260);W.classList.remove('tap')};
   await ok(700);cam(look([.5,.5,1.06],[.3,.42,.64]),1300);await ok(1250);const [mx,my]=spot(phone.matches?.45:.62,.86);at(ms,mx,my);await ok(40);ms.style.opacity=1;await ok(250);await tap(0);await ok(350);
-  cam(look([.6,.46,.86],[.74,.42,.6]),1200);await ok(1500);await tap(1,700);cam(look([.5,.42,.96],[.6,.42,.8]),1100);await ok(1350);await tap(2);cam(look([.62,.42,.8],[.555,.52,.52]),1300);ms.style.opacity=0;await ok(1500)}
+  cam(look([.6,.46,.86],[.74,.42,.6]),1200);await ok(1500);await tap(1,700);cam(look([.5,.42,.96],[.6,.42,.8]),1100);await ok(1350);await tap(2);cam(look([.62,.42,.8],[.525,.52,.56]),1300);ms.style.opacity=0;await ok(1500)}
  await ok(1100);if(i<4){if(vis)pickStep(i+1);else{W.dataset.p=i;wait=true}}}catch(e){if(e!==0)throw e}};
 const pickStep=i=>{cur=i;wait=false;cb.forEach((n,k)=>n.setAttribute('aria-selected',k===i));const z=i===cb.length-1;nx.firstChild.textContent=z?'Back to '+cb[0].firstChild.textContent:'Next: '+cb[i+1].firstChild.textContent;nx.classList.toggle('bk',z);
  if(phone.matches){hush=performance.now()+800;cst.scrollTo({left:cb[i].offsetLeft-20,behavior:still||!vis?'instant':'smooth'})}
