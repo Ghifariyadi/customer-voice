@@ -1,6 +1,6 @@
 # customer-voice
 
-Find out why Uber customers behave the way they do. A case study of 100 public reviews, made with [Conversation Pattern Discovery](https://github.com/Ghifariyadi/conversation-pattern-discovery).
+Find out why customers behave the way they do. A case study of 100 public Uber reviews, made with [Conversation Pattern Discovery](https://github.com/Ghifariyadi/conversation-pattern-discovery).
 
 **Website:** https://ghifariyadi.github.io/customer-voice/
 
