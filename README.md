@@ -1,6 +1,6 @@
 # customer-voice
 
-Find out why customers behave the way they do. A walk through the notebook and a case study of 100 public Uber reviews, made with [Conversation Pattern Discovery](https://github.com/Ghifariyadi/conversation-pattern-discovery).
+Find out why customers behave the way they do. A walk through the notebook, with a separate case study of 100 public Uber reviews, made with [Conversation Pattern Discovery](https://github.com/Ghifariyadi/conversation-pattern-discovery).
 
 **Website:** https://ghifariyadi.github.io/customer-voice/
 
@@ -8,7 +8,9 @@ Find out why customers behave the way they do. A walk through the notebook and a
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The whole website, including the interactive dashboard and its data |
+| `index.html` | What the notebook does, what changed from Sensemaking and how to run it |
+| `uber/index.html` | The Uber case study, including the interactive dashboard and its data |
+| `dashboard.webp` | Picture of the dashboard on the main page |
 | `dataset-page.webp`, `dataset-page-phone.webp` | Screenshots of the dataset page on Hugging Face |
 | `preview.png` | The image shown when the link is shared |
 | `FONT_LICENSE.txt` | License for the embedded fonts |
