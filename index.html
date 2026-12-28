@@ -297,6 +297,25 @@ if(!still){
   const sway=()=>{if(desk.matches&&!spin)spin=requestAnimationFrame(drift)};addEventListener('scroll',sway,{passive:true});addEventListener('resize',sway);desk.addEventListener('change',()=>{pad.style.transform='';c=null;sway()});sway();
   const go=()=>{if(room.matches&&!raf)raf=requestAnimationFrame(frame);if(room.matches&&!turn)turn=requestAnimationFrame(rise)};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);room.addEventListener('change',()=>{parts.forEach(a=>{a.now=null;a.el.style.opacity=a.el.style.transform=''});go()});go();
 }
+// Laptops: the wheel sets a target and the page glides after it, so scrolling has some weight and comes to rest softly.
+// Keys, links, the scrollbar and touch keep working as usual.
+const weight=(()=>{
+  const fits=matchMedia('(hover:hover) and (pointer:fine) and (min-width:821px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+  let goal=0,now=0,raf=0,last=0;
+  const end=()=>document.documentElement.scrollHeight-innerHeight,stop=()=>{cancelAnimationFrame(raf);raf=0};
+  const step=t=>{const dt=Math.min(40,t-last||16);last=t;goal=Math.min(goal,end());now+=(goal-now)*(1-Math.exp(-dt/190));if(Math.abs(goal-now)<.4)now=goal;scrollTo({top:now,behavior:'instant'});raf=now===goal?0:requestAnimationFrame(step)};
+  const push=d=>{if(!raf){goal=now=scrollY;last=performance.now()}goal=Math.max(0,Math.min(end(),goal+d*.85));if(!raf)raf=requestAnimationFrame(step)};
+  const on=()=>fits.matches&&!calm.matches;
+  addEventListener('wheel',e=>{
+    if(!on()||e.defaultPrevented||e.ctrlKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    for(let n=e.target;n&&n!==document.body&&n.nodeType===1;n=n.parentElement)if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY)&&(e.deltaY<0?n.scrollTop>0:n.scrollTop+n.clientHeight<n.scrollHeight-1))return;
+    e.preventDefault();push(e.deltaY*[1,18,innerHeight][e.deltaMode]);
+  },{passive:false});
+  // Anything else that moves the page takes over at once
+  addEventListener('scroll',()=>{if(raf&&Math.abs(scrollY-now)>3)stop()},{passive:true});
+  ['pointerdown','keydown'].forEach(k=>addEventListener(k,stop,true));
+  return {push,on};
+})();
 // Case study: load the dashboard shortly before it is reached, then swap the picture for it
 {const box=$('.case .shot')[0],live=$('.live')[0],wide=matchMedia('(min-width:961px)');let up=false,tall=0;
 // Tips: each step waits for the visitor to do it, in any order. Closing them hides them for the visit
@@ -308,8 +327,9 @@ cue.querySelector('button').onclick=()=>{keepOff(1);point()};addEventListener('r
 new IntersectionObserver(es=>{inView=es.at(-1).isIntersecting;clearTimeout(soon);soon=setTimeout(point,500)},{rootMargin:'0px 0px -45% 0px'}).observe(box);
 const topOf=n=>{let t=0;for(;n;n=n.offsetParent)t+=n.offsetTop;return t},ready=()=>{if(up&&tall){box.classList.add('ready');live.removeAttribute('tabindex');clearTimeout(soon);soon=setTimeout(point,900)}};
 addEventListener('message',e=>{if(e.source!==live.contentWindow||!e.data)return;const d=e.data;
-  if(d.ready){live.contentWindow.postMessage({dark:true},'*');setTimeout(()=>{up=true;ready()},400)}
+  if(d.ready){live.contentWindow.postMessage({dark:true,heavy:weight.on()},'*');setTimeout(()=>{up=true;ready()},400)}
   if(d.height){tall=d.height;live.style.setProperty('--tall',tall+'px');ready()}
+  if(d.wheel)return weight.push(d.wheel);
   if('at'in d)place(d.at);
   if('topic'in d){if(d.topic)tried.add('topic');if(d.subtopic)tried.add('sub');if(d.review){if(tried.has('squares')&&d.review!==read)tried.add('quote');tried.add('squares');read=d.review}
     cue.classList.remove('on');clearTimeout(soon);soon=setTimeout(point,750)}
