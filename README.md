@@ -34,7 +34,7 @@ Things to keep in mind:
 - Slurs, email addresses and phone numbers are masked on the website.
 - Gemini assigned the topics, subtopics and sentiment, and it can get some wrong.
 
-The analysis is an adaptation of [Google Sensemaker](https://github.com/Jigsaw-Code/sensemaking-tools). This project is not affiliated with Uber.
+The analysis is an adaptation of [Google Sensemaker](https://github.com/Jigsaw-Code/sensemaking-tools). This project is not affiliated with any company or organization mentioned.
 
 ## Update the case study
 
