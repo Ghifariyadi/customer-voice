@@ -330,7 +330,7 @@ const weight=(()=>{
   let goal=0,now=0,raf=0,last=0,lag=190;
   const end=()=>document.documentElement.scrollHeight-innerHeight,stop=()=>{cancelAnimationFrame(raf);raf=0};
   const step=t=>{const dt=Math.min(40,t-last||16);last=t;goal=Math.min(goal,end());now+=(goal-now)*(1-Math.exp(-dt/lag));if(Math.abs(goal-now)<.4)now=goal;scrollTo({top:now,behavior:'instant'});raf=now===goal?0:requestAnimationFrame(step)};
-  const push=(d,share=.85,slow=190)=>{lag=slow;if(!raf){goal=now=scrollY;last=performance.now()}goal=Math.max(0,Math.min(end(),goal+d*share));if(!raf)raf=requestAnimationFrame(step)};
+  const push=(d,share=1,slow=120)=>{lag=slow;if(!raf){goal=now=scrollY;last=performance.now()}goal=Math.max(0,Math.min(end(),goal+d*share));if(!raf)raf=requestAnimationFrame(step)};
   const on=()=>fits.matches&&!calm.matches;
   addEventListener('wheel',e=>{
     if(!on()||e.defaultPrevented||e.ctrlKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
@@ -353,9 +353,9 @@ const weight=(()=>{
       if(!own&&dy>0&&bars()){own=true;tries++}
       if(own){mode='off';return}mode='on';
     }
-    e.preventDefault();y=t.clientY;trail.push([e.timeStamp,y]);while(trail.length>2&&e.timeStamp-trail[0][0]>90)trail.shift();push(dy,.45,300);
+    e.preventDefault();y=t.clientY;trail.push([e.timeStamp,y]);while(trail.length>2&&e.timeStamp-trail[0][0]>90)trail.shift();push(dy,.9,95);
   },{passive:false});
-  addEventListener('touchend',e=>{if(mode!=='on')return;mode='';const [t0,a]=trail[0],[t1,b]=trail.at(-1);if(t1>t0&&e.timeStamp-t1<120)push((a-b)/(t1-t0)*170,1,620)},{passive:true});
+  addEventListener('touchend',e=>{if(mode!=='on')return;mode='';const [t0,a]=trail[0],[t1,b]=trail.at(-1);if(t1>t0&&e.timeStamp-t1<120)push((a-b)/(t1-t0)*280,1,300)},{passive:true});
   // Anything else that moves the page takes over at once
   addEventListener('scroll',()=>{if(raf&&Math.abs(scrollY-now)>3)stop()},{passive:true});
   ['pointerdown','keydown'].forEach(k=>addEventListener(k,stop,true));
