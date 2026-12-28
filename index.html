@@ -285,7 +285,9 @@ const dock=$('.dock')[0],mk=dock.firstChild,ds=$('.dock a'),secs=ds.map(a=>a.cla
 const slide=a=>{mk.style.width=a.offsetWidth+'px';mk.style.transform=`translateX(${a.offsetLeft}px)`;mk.style.opacity=1},mark=i=>{if(i===at0||i<0)return;at0=i;ds.forEach((a,k)=>{a.classList.toggle('at',k===i);k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});slide(ds[i]);if(dock.scrollWidth>dock.clientWidth)dock.scrollTo({left:ds[i].offsetLeft-(dock.clientWidth-ds[i].offsetWidth)/2,behavior:still?'instant':'smooth'})};
 const spy=()=>{if(performance.now()<held)return;const on=i=>ds[i].offsetWidth>0;let k=-1,top=-1/0;secs.forEach((n,i)=>{if(!n||!on(i))return;const t=n.getBoundingClientRect().top;if(t<innerHeight*.45&&t>top){top=t;k=i}});if(k<0)k=ds.map((a,i)=>i).filter(on).sort((a,b)=>ds[a].offsetLeft-ds[b].offsetLeft)[0];mark(k)};
 addEventListener('scroll',spy,{passive:true});addEventListener('scrollend',()=>{held=0;spy()});addEventListener('resize',()=>{const i=at0;at0=-1;mark(i)});document.fonts.ready.then(spy);
-ds.forEach((a,i)=>{a.addEventListener('click',()=>{if(secs[i]){held=performance.now()+1500;mark(i)}});a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')slide(a)})});dock.addEventListener('pointerleave',()=>{if(at0>=0)slide(ds[at0])});let y0=scrollY;addEventListener('scroll',()=>{const d=scrollY-y0;if(Math.abs(d)<8)return;y0=scrollY;dock.classList.toggle('off',innerWidth<=820&&d>0&&scrollY>160&&performance.now()>held&&scrollY<document.documentElement.scrollHeight-innerHeight-60)},{passive:true});
+ds.forEach((a,i)=>{a.addEventListener('click',()=>{if(secs[i]){held=performance.now()+1500;mark(i)}});a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')slide(a)})});dock.addEventListener('pointerleave',()=>{if(at0>=0)slide(ds[at0])});let y0=scrollY,rest=0;addEventListener('scroll',()=>{const d=scrollY-y0;if(Math.abs(d)<8)return;y0=scrollY;const away=innerWidth<=820&&scrollY>160&&performance.now()>held&&scrollY<document.documentElement.scrollHeight-innerHeight-60;dock.classList.toggle('off',away);
+// Phones: the menu leaves on every scroll and returns once the page rests after going back up
+clearTimeout(rest);if(away&&d<0)rest=setTimeout(()=>dock.classList.remove('off'),500)},{passive:true});
 
 
 // Phones: each change comes in as it is reached, and its underline draws itself.
@@ -329,7 +331,10 @@ const weight=(()=>{
   },{passive:false});
   // Touch: the page follows the finger with a slight delay and coasts less far than usual.
   // Sideways swipes, pinches, lists that scroll by themselves and pulling down at the top stay with the phone.
-  let mode='',x=0,y=0,trail=[];const free=e=>calm.matches||document.documentElement.classList.contains('held')||e.touches.length>1;
+  // While the browser's own bars are open, swipes down also stay with the phone, because only those fold the bars away.
+  const full=document.body.appendChild(document.createElement('i'));full.style.cssText='position:fixed;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
+  let tries=0;const bars=()=>{const open=full.offsetHeight-innerHeight>20;if(!open)tries=0;return open&&tries<2};
+  let mode='',x=0,y=0,trail=[];const free=e=>calm.matches||(window.visualViewport?.scale||1)>1.02||document.documentElement.classList.contains('held')||e.touches.length>1;
   addEventListener('touchstart',e=>{stop();mode=free(e)?'off':'ask';x=e.touches[0].clientX;y=e.touches[0].clientY;trail=[[e.timeStamp,y]]},{passive:true});
   addEventListener('touchmove',e=>{
     if(mode==='off'||!e.cancelable||free(e)){mode='off';return}
@@ -337,11 +342,12 @@ const weight=(()=>{
     if(mode==='ask'){
       let own=Math.abs(x-t.clientX)>Math.abs(dy)||(dy<0?scrollY<=0:scrollY>=end()-1);
       for(let n=e.target;!own&&n&&n!==document.body&&n.nodeType===1;n=n.parentElement)own=n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY);
+      if(!own&&dy>0&&bars()){own=true;tries++}
       if(own){mode='off';return}mode='on';
     }
-    e.preventDefault();y=t.clientY;trail.push([e.timeStamp,y]);while(trail.length>2&&e.timeStamp-trail[0][0]>90)trail.shift();push(dy,.62,190);
+    e.preventDefault();y=t.clientY;trail.push([e.timeStamp,y]);while(trail.length>2&&e.timeStamp-trail[0][0]>90)trail.shift();push(dy,.45,300);
   },{passive:false});
-  addEventListener('touchend',e=>{if(mode!=='on')return;mode='';const [t0,a]=trail[0],[t1,b]=trail.at(-1);if(t1>t0&&e.timeStamp-t1<120)push((a-b)/(t1-t0)*210,1,420)},{passive:true});
+  addEventListener('touchend',e=>{if(mode!=='on')return;mode='';const [t0,a]=trail[0],[t1,b]=trail.at(-1);if(t1>t0&&e.timeStamp-t1<120)push((a-b)/(t1-t0)*170,1,620)},{passive:true});
   // Anything else that moves the page takes over at once
   addEventListener('scroll',()=>{if(raf&&Math.abs(scrollY-now)>3)stop()},{passive:true});
   ['pointerdown','keydown'].forEach(k=>addEventListener(k,stop,true));
