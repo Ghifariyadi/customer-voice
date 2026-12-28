@@ -1,6 +1,6 @@
 # customer-voice
 
-Find out why customers behave the way they do. A walk through the notebook, with a separate case study of 2,338 public Uber reviews, made with [Conversation Pattern Discovery](https://github.com/Ghifariyadi/conversation-pattern-discovery).
+A reusable Jupyter notebook that adapts Google Sensemaker to uncover customer needs, recurring concerns, and sentiment across customer conversations. The Uber case study applies it to 2,338 public reviews. The code is in [Conversation Pattern Discovery](https://github.com/Ghifariyadi/conversation-pattern-discovery).
 
 **Website:** https://ghifariyadi.github.io/customer-voice/
 
@@ -8,13 +8,14 @@ Find out why customers behave the way they do. A walk through the notebook, with
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | What the notebook does, what changed from Sensemaking and what a run looks like |
+| `index.html` | What the notebook does, how it adapts Google Sensemaker, and how it works |
 | `uber/index.html` | The Uber case study |
 | `uber/dashboard.html` | The interactive dashboard, shown inside the case study |
 | `uber/reviews.js`, `uber/results.js` | The reviews and the results of the analysis, both keyed by `participant_id` |
 | `scripts/update_uber_data.py` | Turns the notebook's CSV files into the two data files above |
 | `scripts/uber_subtopic_labels.json` | A short label for each subtopic the model wrote |
-| `dashboard.webp`, `dashboard-*.webp` | Pictures of the dashboard on the main page |
+| `dashboard.webp`, `dashboard-*.webp` | Pictures of the dashboard in the notebook preview, with a sample of 100 reviews |
+| `case-study.webp`, `case-study-phone.webp` | Pictures of the current dashboard, with all 2,338 reviews |
 | `dataset-page.webp`, `dataset-page-phone.webp` | Screenshots of the dataset page on Hugging Face |
 | `preview.png` | The image shown when the link is shared |
 | `FONT_LICENSE.txt` | License for the embedded fonts |
@@ -33,7 +34,7 @@ Things to keep in mind:
 - Slurs, email addresses and phone numbers are masked on the website.
 - Gemini assigned the topics, subtopics and sentiment, and it can get some wrong.
 
-The analysis is an adaptation of [Google Jigsaw's Sensemaking](https://github.com/Jigsaw-Code/sensemaking-tools). This project is not affiliated with Uber.
+The analysis is an adaptation of [Google Sensemaker](https://github.com/Jigsaw-Code/sensemaking-tools). This project is not affiliated with Uber.
 
 ## Update the case study
 
