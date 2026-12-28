@@ -14,7 +14,7 @@ A reusable Jupyter notebook that adapts Google Sensemaker to uncover customer ne
 | `uber/reviews.js`, `uber/results.js` | The reviews and the results of the analysis, both keyed by `participant_id` |
 | `scripts/update_uber_data.py` | Turns the notebook's CSV files into the two data files above |
 | `scripts/uber_subtopic_labels.json` | A short label for each subtopic the model wrote |
-| `dashboard.webp`, `dashboard-*.webp` | Pictures of the dashboard in the notebook preview, with a sample of 100 reviews |
+| `dashboard-*.webp` | Pictures of the dashboard in the notebook preview, with a sample of 100 reviews |
 | `case-study.webp`, `case-study-phone.webp` | Pictures of the current dashboard, with all 2,338 reviews |
 | `dataset-page.webp`, `dataset-page-phone.webp` | Screenshots of the dataset page on Hugging Face |
 | `preview.png` | The image shown when the link is shared |
